@@ -1,18 +1,36 @@
-# Python files to ignore
-git_push.py
+# =========================
+# .NET / C# Project
+# =========================
 
-# Python cache
-__pycache__/
-*.pyc
-
-# .NET build files
 bin/
 obj/
 publish/
 
-# Visual Studio files
+# Build outputs
+*.exe
+*.dll
+*.pdb
+
+# Visual Studio
+.vs/
+.vscode/
 *.user
 *.suo
 
-# Environment files
+# NuGet
+*.nupkg
+packages/
+
+# Logs
+*.log
+
+# Environment
 .env
+
+# Python (your automation tool)
+__pycache__/
+*.pyc
+*.pyo
+
+# Installer outputs
+installer/*.exe
