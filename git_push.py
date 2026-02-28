@@ -1,10 +1,11 @@
 import subprocess
+import os
 
-# ⭐ Project Git Identity (Only This Project)
+# ⭐ Project Identity
 GIT_USER = "parimalhodar"
 GIT_EMAIL = "parimal.court@gmail.com"
 
-# ⭐ Your Repository URL (HTTPS recommended for you)
+# ⭐ Repository URL
 REPO_URL = "https://github.com/parimalhodar/project-backup-tool-chash.git"
 
 
@@ -15,29 +16,34 @@ def run(cmd):
 
 def main():
 
-    print("🚀 Smart Git Push Starting...\n")
+    print("🚀 Smart Git Push Tool Starting...\n")
 
-    # Initialize git if needed
-    run("git init")
+    # Check if .git exists
+    if not os.path.exists(".git"):
+        run("git init")
 
-    # Set project level identity (IMPORTANT ⭐)
+    # Set project level identity (important ⭐)
     run(f'git config user.name "{GIT_USER}"')
     run(f'git config user.email "{GIT_EMAIL}"')
 
-    # Set remote repo
-    run("git remote remove origin")
+    # Remove old remote if exists (prevents error)
+    run("git remote remove origin 2>nul || true")
+
+    # Add remote repo
     run(f"git remote add origin {REPO_URL}")
 
-    # Push steps
+    # Git push flow
     run("git add .")
 
-    msg = input("Enter commit message: ")
-    run(f'git commit -m "{msg}"')
+    commit_msg = input("Enter commit message: ")
+    run(f'git commit -m "{commit_msg}"')
 
     run("git branch -M main")
+
+    print("\n🚀 Pushing to GitHub...\n")
     run("git push -u origin main")
 
-    print("\n✅ Push Completed!")
+    print("\n✅ Push Completed Successfully!")
 
 
 if __name__ == "__main__":
