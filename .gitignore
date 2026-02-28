@@ -34,3 +34,6 @@ __pycache__/
 
 # Installer outputs
 installer/*.exe
+
+# Ignore git automation script
+git_push.py
