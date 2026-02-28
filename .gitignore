@@ -1,0 +1,18 @@
+# Python files to ignore
+git_push.py
+
+# Python cache
+__pycache__/
+*.pyc
+
+# .NET build files
+bin/
+obj/
+publish/
+
+# Visual Studio files
+*.user
+*.suo
+
+# Environment files
+.env
