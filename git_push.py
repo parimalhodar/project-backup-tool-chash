@@ -1,7 +1,7 @@
 import subprocess
 
 # ⭐ Your GitHub Repository URL
-REPO_URL = "git@github.com:parimalhodar/project-backup-tool-chash.git"
+REPO_URL = "https://github.com/parimalhodar/project-backup-tool-chash.git"
 
 def run(cmd):
     print(f">>> {cmd}")
