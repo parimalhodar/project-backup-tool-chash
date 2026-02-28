@@ -1,19 +1,31 @@
 import subprocess
 
-# ⭐ Your GitHub Repository URL
+# ⭐ Project Git Identity (Only This Project)
+GIT_USER = "parimalhodar"
+GIT_EMAIL = "parimal.court@gmail.com"
+
+# ⭐ Your Repository URL (HTTPS recommended for you)
 REPO_URL = "https://github.com/parimalhodar/project-backup-tool-chash.git"
+
 
 def run(cmd):
     print(f">>> {cmd}")
-    subprocess.run(cmd, shell=True, check=False)
+    subprocess.run(cmd, shell=True)
+
 
 def main():
-    print("🚀 Git Auto Push Starting...\n")
+
+    print("🚀 Smart Git Push Starting...\n")
 
     # Initialize git if needed
     run("git init")
 
-    # Add remote (ignore error if already exists)
+    # Set project level identity (IMPORTANT ⭐)
+    run(f'git config user.name "{GIT_USER}"')
+    run(f'git config user.email "{GIT_EMAIL}"')
+
+    # Set remote repo
+    run("git remote remove origin")
     run(f"git remote add origin {REPO_URL}")
 
     # Push steps
@@ -26,6 +38,7 @@ def main():
     run("git push -u origin main")
 
     print("\n✅ Push Completed!")
+
 
 if __name__ == "__main__":
     main()
